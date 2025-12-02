@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership - Rhythm House</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+      * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+/* -------------------------------------------------------
+   NAVBAR BRAND ANIMATION + COLOR GRADIENT
+-------------------------------------------------------- */
+.navbar-brand {
+    font-weight: bold;
+    font-size: 37px;
+
+    /* Gradient color animation */
+    color: transparent !important;
+    background: linear-gradient(90deg, #ee9fee, #f91af1, #cd59a7, #9b1377, #d049ee);
+    /* background:linear-gradient(90deg, #1c1c1c, #4c494c, #949193, #090909, #e7daea); */
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    /* animation */
+    animation: colorWave 6s ease-in-out infinite, fadeSlideDown 1s ease forwards;
+    opacity: 0;
+    transform: translateY(-15px);
+}
+
+/* Fade & Slide Down on Load */
+@keyframes fadeSlideDown {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hover */
+.navbar-brand:hover {
+    transform: translateY(-2px);
+}
+
+/* Nav Links */
+.nav .nav-link {
+  color: #f9f7f7 !important;
+  transition: 0.3s ease;
+  border-radius: 6px;
+}
+.nav .nav-link:hover {
+  color: #f300f6 !important;
+  transform: translateY(-2px);
+}
+
+.rhythm-container {
+    font-family:'Poppins', sans-serif;
+    color:white;
+    overflow-x:hidden;
+    min-height:100vh;
+    /* Purple + black gradient overlay on background image */
+    background: linear-gradient(135deg, rgba(149, 58, 215, 0.7), rgba(0,0,0,0.8)), 
+                url('https://media.istockphoto.com/id/951714842/photo/floating-musical-notes-on-an-abstract-purple-background-with-flares-3d-illustration.jpg?s=1024x1024&w=is&k=20&c=-rGFCWmda20an71Dar_o0da1jAzBw6TcOtE28S-VzP0=') no-repeat center center/cover;
+    position: relative;
+    padding: 0;
+}
+
+.rhythm-container .overlay{
+    background:rgba(0,0,0,0.5);
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    backdrop-filter:blur(6px);
+}
+
+.rhythm-container h1,h2,h3{margin:0;}
+
+/* HEADER */
+.rhythm-container .header{
+    text-align:center;
+    padding:50px 20px;
+    background:rgba(0,0,0,0.5);
+    backdrop-filter:blur(6px);
+    animation: fadeDown 1s ease-in-out;
+    border-bottom:1px solid rgba(255,255,255,0.2);
+}
+.rhythm-container .header h1{
+    font-size:55px;
+    color:#f7f7f8;
+    text-shadow:0 0 20px #d1a3ff;
+    letter-spacing:2px;
+}
+
+/* CARDS / ALBUMS */
+.rhythm-container .container{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+.rhythm-container .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+    gap:25px;
+    margin-top:20px;
+}
+
+.rhythm-container .card{
+    background:rgba(255,255,255,0.08);
+    padding:30px;
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 0 35px rgba(0,0,0,0.5);
+    text-align:center;
+    transition:0.3s;
+    animation: fadeUp 1s ease forwards;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.rhythm-container .card:hover{
+    transform:translateY(-10px) scale(1.03);
+    border-color:#d1a3ff;
+    box-shadow:0 0 25px #d1a3ff;
+}
+
+.rhythm-container .card i{
+    font-size:45px;
+    color:#c994ff;
+    margin-bottom:10px;
+    text-shadow:0 0 12px #d1a3ff;
+}
+
+.rhythm-container .card h3{
+    margin:10px 0;
+    font-size:20px;
+    color:#040404;
+}
+
+.rhythm-container .card p{
+    font-size:16px;
+    margin:5px 0;
+    color: #131313;
+}
+
+.rhythm-container .card button{
+    margin-top:15px;
+    padding:10px;
+    font-size:14px;
+    font-weight:600;
+    color:#000;
+    background:#d1a3ff;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+    width:100%;
+}
+
+.rhythm-container .card button:hover{
+    background:#e6ccff;
+    box-shadow:0 0 15px #d1a3ff;
+    transform:scale(1.05);
+}
+
+/* MEMBERSHIP FORM */
+.rhythm-container .form-card{
+    background:rgba(255,255,255,0.08);
+    padding:40px;
+    border-radius:25px;
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 0 40px rgba(0,0,0,0.5);
+    max-width:650px;
+    margin:50px auto;
+    animation: fadeUp 1.3s ease forwards;
+}
+
+.rhythm-container .form-card h2{
+    text-align:center;
+    font-size:32px;
+    margin-bottom:25px;
+    color:#f3f2f3;
+    text-shadow:0 0 12px #d1a3ff;
+}
+
+.rhythm-container label{
+    display:block;
+    margin-top:18px;
+    font-size:15px;
+    font-weight:500;
+    
+}
+
+.rhythm-container input, .rhythm-container select{
+    width:100%;
+    margin-top:8px;
+    padding:14px;
+    border-radius:12px;
+    border:none;
+    outline:none;
+    background:rgba(192, 192, 192, 0.15);
+    border:1px solid rgba(189, 187, 187, 0.25);
+    color:rgb(180, 179, 179);
+    font-size:16px;
+    transition:0.3s;
+    
+}
+
+.rhythm-container input:focus, .rhythm-container select:focus{
+    border-color:#b2b1b3;
+    box-shadow:0 0 15px #a6a5a5;
+    background:rgba(255,255,255,0.25);
+    
+}
+
+.rhythm-container button[type="submit"]{
+    margin-top:30px;
+    width:100%;
+    padding:16px;
+    font-size:20px;
+    font-weight:600;
+    background:#d1a3ff;
+    color:#000;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    box-shadow:0 0 15px #d1a3ff;
+    transition:0.3s;
+}
+
+.rhythm-container button[type="submit"]:hover{
+    background:#e6ccff;
+    transform:scale(1.05);
+    box-shadow:0 0 25px #d1a3ff;
+}
+
+ footer {
+  position: relative;
+  text-align: center;
+  padding: 1rem;
+  background:#1f1f1f;
+  margin-top: 2rem;
+  margin-bottom: fixed;
+  color: white;
+}
+
+/* ANIMATIONS */
+@keyframes fadeDown{
+    from{opacity:0; transform:translateY(-40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+    </style>
+</head>
+<body>
+   <nav class="navbar navbar-expand-lg" style="background-color: rgb(32, 32, 32);">
+    <div class="container">
+        <a class="navbar-brand" href="#">🎵 Rhythm House</a>
+        
+        <ul class="nav nav-pills">
+            <li class="nav-item"><a href="index.html" class="nav-link"><b>Home</b></a></li>
+            <li class="nav-item"><a href="aboutus.html" class="nav-link"><b>About Us</b></a></li>
+            <li class="nav-item"><a href="Albums.html" class="nav-link"><b>Albums</b></a></li>
+            <li class="nav-item"><a href="LiveShows.html" class="nav-link"><b>Live Shows</b></a></li>
+            <li class="nav-item"><a href="membership.html" class="nav-link"><b>Membership</b></a></li>
+            <li class="nav-item"><a href="contactus.html" class="nav-link"><b>Contact Us</b></a></li>
+        </ul>
+    </div>
+</nav>
+
+
+    <div class="rhythm-container" id="membership">
+    <div class="overlay"></div>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🎵Membership</h1>
+    </div>
+
+    <!-- ALBUMS / CARDS -->
+    <div class="container">
+        <div class="cards">
+            <div class="card">
+                <i>💿</i>
+                <h3>CDs</h3>
+                <p>Price: Rs.500</p>
+                <p>Sold: 120</p>
+                <button onclick="showPrompt('CDs')">Buy Now</button>
+            </div>
+            <div class="card">
+                <i>📀</i>
+                <h3>DVDs</h3>
+                <p>Price: Rs.800</p>
+                <p>Sold: 85</p>
+                <button onclick="showPrompt('DVDs')">Buy Now</button>
+            </div>
+            <div class="card">
+                <i>🎶</i>
+                <h3>Tapes</h3>
+                <p>Price: Rs.300</p>
+                <p>Sold: 150</p>
+                <button onclick="showPrompt('Tapes')">Buy Now</button>
+            </div>
+            <div class="card">
+                <i>📰</i>
+                <h3>Magazines</h3>
+                <p>Price: Rs.200</p>
+                <p>Sold: 75</p>
+                <button onclick="showPrompt('Magazines')">Buy Now</button>
+            </div>
+        </div>
+
+       <!-- FORM -->
+    <div class="form-card">
+        <h2>Membership Registration</h2>
+
+        <form id="membershipForm">
+            <label>Full Name</label>
+            <input id="name" type="text" placeholder="Enter your full name">
+
+            <label>Email Address</label>
+            <input id="email" type="email" placeholder="yourname@example.com">
+
+            <label>Phone Number</label>
+            <input id="phone" type="text" placeholder="03XX-XXXXXXX">
+
+            <label>Gender</label>
+            <select id="gender">
+                <option>Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+
+            <label>Address</label>
+            <input id="address" type="text" placeholder="Your complete address">
+
+            <button type="submit">Join Membership</button>
+        </form>
+    </div>
+
+</div>
+
+    <!-- FOOTER -->
+  <footer>© 2025 Rhythm House — All Rights Reserved</footer>
+
+<script>
+
+function showPrompt(item){
+    const message =
+`🛒 Order Request – ${item}
+
+Please enter the quantity you want to order:`;    
+
+    let qty = prompt(message);
+
+    if(qty && !isNaN(qty) && qty > 0){
+        alert(`✅ Your order for ${qty} ${item} has been received!\nOur team will contact you shortly.`);
+    } 
+    else if(qty !== null) {
+        alert("⚠️ Invalid quantity. Please enter a valid number next time.");
+    }
+}
+
+// FORM VALIDATION
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector("#membershipForm");
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        let name = document.querySelector("#name").value.trim();
+        let email = document.querySelector("#email").value.trim();
+        let phone = document.querySelector("#phone").value.trim();
+        let gender = document.querySelector("#gender").value;
+        let address = document.querySelector("#address").value.trim();
+
+        if (name === "") {
+            alert("⚠️ Please enter your full name.");
+            return;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+            alert("⚠️ Please enter a valid email address.");
+            return;
+        }
+
+        const phonePattern = /^03\d{2}-\d{7}$/;
+        if (!phonePattern.test(phone)) {
+            alert("⚠️ Phone number must be in this format: 03XX-XXXXXXX");
+            return;
+        }
+
+        if (gender === "Select Gender") {
+            alert("⚠️ Please select your gender.");
+            return;
+        }
+
+        if (address === "") {
+            alert("⚠️ Please enter your complete address.");
+            return;
+        }
+
+        alert("✅ Your membership request has been submitted successfully!");
+        form.reset();
+    });
+});
+
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

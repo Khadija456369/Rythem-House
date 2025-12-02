@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Live Shows</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+   /* NAVBAR BRAND  */
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 37px;
+
+    /* Gradient color animation */
+    color: transparent !important;
+    background: linear-gradient(90deg, #e593eb, #f91af1, #cd59a7, #9b1377, #d049ee);
+    /* background:linear-gradient(90deg, #1c1c1c, #4c494c, #949193, #090909, #e7daea); */
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    /* animation */
+    animation: colorWave 6s ease-in-out infinite, fadeSlideDown 1s ease forwards;
+    opacity: 0;
+    transform: translateY(-15px);
+}
+
+/* Fade & Slide Down on Load */
+@keyframes fadeSlideDown {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hover */
+.navbar-brand:hover {
+    transform: translateY(-2px);
+}
+
+/* Nav Links */
+.nav .nav-link {
+  color: #f9f7f7 !important;
+  transition: 0.3s ease;
+  border-radius: 6px;
+}
+.nav .nav-link:hover {
+  color: #f300f6 !important;
+  transform: translateY(-2px);
+}
+
+
+  body {
+    font-family: Arial, sans-serif;
+    background: #090909; 
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Big container */
+  .live-shows-container {
+    max-width: 1500px;
+    height:600px;
+     margin-top: 50px auto;
+    background: linear-gradient(135deg, #f530ff, #0f0e0f);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    padding: 50px 40px;
+    border-radius: 25px;
+    box-shadow: 0 10px 10px rgba(0,0,0,0.25);
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Heading Animation */
+  h2 {
+    text-align: center;
+    color: #fffefe;
+    font-size: 50px;
+    margin-bottom: 40px;
+    margin-top: 40px;
+    text-shadow: 2px 2px 6px rgb(254, 254, 255);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeSlideIn 1s forwards;
+  }
+
+  @keyframes fadeSlideIn {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .carousel-container {
+    position: relative;
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 20px; 
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .Card {
+    width: 250px; /* Fixed width for all cards */
+    height: 300px;
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    flex-shrink: 0;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .Card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+  }
+
+  .Card video {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .live-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: red;
+    color: #fff;
+    padding: 5px 12px;
+    font-size: 0.85em;
+    font-weight: bold;
+    border-radius: 5px;
+    text-transform: uppercase;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .Card-content {
+    padding: 12px 10px;
+  }
+
+  .Card-title {
+    font-size: 1.1em;
+    margin: 0 0 6px;
+    font-weight: bold;
+  }
+
+  .Card-subtitle {
+    font-size: 0.85em;
+    color: #4a4949;
+  }
+
+  .prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    border: none;
+    font-size: 24px;
+    padding: 12px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+  }
+
+  .prev:hover, .next:hover {
+    background: rgba(0,0,0,0.8);
+  }
+
+  .prev { left: 5px; }
+  .next { right: 5px; }
+
+  /* Responsive */
+  @media (max-width: 1000px) {
+    .Card { width: 200px; }
+    .Card video { height: 140px; }
+  }
+
+  @media (max-width: 700px) {
+    .Card { width: 170px; }
+    .Card video { height: 120px; }
+  }
+
+  @media (max-width: 500px) {
+    .Card { width: 150px; }
+    .Card video { height: 100px; }
+  }
+  footer {
+  position: relative;
+  text-align: center;
+  padding: 1rem;
+  background:#1f1f1f;
+  margin-top: 2rem;
+  margin-bottom: fixed;
+  color: white;
+}
+</style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg" style="background-color: rgb(32, 32, 32);">
+    <div class="container">
+        <a class="navbar-brand" href="#">🎵 Rhythm House</a>
+        
+        <ul class="nav nav-pills">
+            <li class="nav-item"><a href="index.html" class="nav-link"><b>Home</b></a></li>
+            <li class="nav-item"><a href="aboutus.html" class="nav-link"><b>About Us</b></a></li>
+            <li class="nav-item"><a href="Albums.html" class="nav-link"><b>Albums</b></a></li>
+            <li class="nav-item"><a href="LiveShows.html" class="nav-link"><b>Live Shows</b></a></li>
+            <li class="nav-item"><a href="membership.html" class="nav-link"><b>Membership</b></a></li>
+            <li class="nav-item"><a href="contactus.html" class="nav-link"><b>Contact Us</b></a></li>          
+        </ul>
+    </div>
+</nav>
+
+ <!-- LIVE SHOWS -->
+ <div class="live-shows-container" id="LiveShows">
+  <h2>🎶 Live Shows</h2>
+  <div class="carousel-container">
+    <button class="prev">&#10094;</button>
+    <div class="carousel-track">
+      <!-- Cards with videos -->
+      <div class="Card">
+        <div class="live-badge">Live</div> 
+        <video controls>
+          <source src="https://cdn.pixabay.com/video/2015/12/11/1630-148614385_tiny.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="Card-content">
+          <h6 class="Card-title">Audio Show 1</h6>
+          <p class="Card-subtitle">Live now</p>
+        </div>
+      </div>
+
+      <div class="Card">
+        <div class="live-badge">Live</div>
+        <video controls>
+          <source src="https://cdn.pixabay.com/video/2022/10/28/136835-764995824_tiny.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="Card-content">
+          <h6 class="Card-title">Audio Show 2</h6>
+          <p class="Card-subtitle">Live now</p>
+        </div>
+      </div>
+
+      <div class="Card">
+        <div class="live-badge">Live</div>
+        <video controls>
+          <source src="https://media.istockphoto.com/id/2158135920/video/portrait-of-a-handsome-young-man-singing-a-country-song-and-playing-guitar-at-a-music.mp4?s=mp4-640x640-is&k=20&c=RRoNSalOhworjoC8RHHlduh6F5fEt-pYH3J0EWakzXo=" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="Card-content">
+          <h6 class="Card-title">Audio Show 3</h6>
+          <p class="Card-subtitle">Live now</p>
+        </div>
+      </div>
+
+      <div class="Card">
+        <div class="live-badge">Live</div>
+        <video controls>
+          <source src="https://media.istockphoto.com/id/1255915098/video/silhouette-of-a-talented-young-hip-hop-dancer-hip-hop-street-dance-on-a-stage-in-dark-studio.mp4?s=mp4-480x480-is&k=20&c=XTYs4L3Aa5R3bh1u37aZOIehh3jMCe28A8wKcFSNCMs=" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="Card-content">
+          <h6 class="Card-title">Audio Show 4</h6>
+          <p class="Card-subtitle">Live now</p>
+        </div>
+      </div>
+
+      <div class="Card">
+        <div class="live-badge">Live</div>
+        <video controls>
+          <source src="https://media.istockphoto.com/id/2181899023/video/streaming-a-live-performance.mp4?s=mp4-640x640-is&k=20&c=ZsQkCasBu5ZhuCZGdGnB22WNCMie9wH6OOJzjdKf6AI=" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="Card-content">
+          <h6 class="Card-title">Audio Show 5</h6>
+          <p class="Card-subtitle">Live now</p>
+        </div>
+      </div>
+
+      <div class="Card">
+        <div class="live-badge">Live</div>
+        <video controls>
+          <source src="https://cdn.pixabay.com/video/2019/10/28/28398-369533690_tiny.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="Card-content">
+          <h6 class="Card-title">Audio Show 6</h6>
+          <p class="Card-subtitle">Live now</p>
+        </div>
+      </div>
+
+      <div class="Card">
+        <div class="live-badge">Live</div>
+        <video controls>
+          <source src="https://cdn.pixabay.com/video/2016/09/13/5180-183786417_large.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="Card-content">
+          <h6 class="Card-title">Audio Show 7</h6>
+          <p class="Card-subtitle">Live now</p>
+        </div>
+      </div>
+
+      <div class="Card">
+        <div class="live-badge">Live</div>
+        <video controls>
+          <source src="https://media.istockphoto.com/id/1495654875/video/rear-view-of-large-group-of-people-enjoying-a-concert-festival-performance-people-in.mp4?s=mp4-640x640-is&k=20&c=H-23-HhSskOgv-AKDFoiIkmxMMhgeZCtxY9CZG7R_s0=" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="Card-content">
+          <h6 class="Card-title">Audio Show 8</h6>
+          <p class="Card-subtitle">Live now</p>
+        </div>
+      </div>
+    </div>
+    <button class="next">&#10095;</button>
+  </div>
+</div>
+<footer>© 2025 Rhythm House — All Rights Reserved</footer>
+
+
+
+<script>
+const track = document.querySelector('.carousel-track');
+const prevBtn = document.querySelector('.prev');
+const nextBtn = document.querySelector('.next');
+const cards = document.querySelectorAll('.Card');
+
+let index = 0;
+let visibleCards = Math.floor(
+  document.querySelector('.carousel-container').offsetWidth /
+  (cards[0].offsetWidth + 20)
+);
+
+window.addEventListener('resize', () => {
+  visibleCards = Math.floor(
+    document.querySelector('.carousel-container').offsetWidth /
+    (cards[0].offsetWidth + 20)
+  );
+});
+
+const updateCarousel = () => {
+  track.style.transform = `translateX(-${index * (cards[0].offsetWidth + 20)}px)`;
+};
+
+nextBtn.addEventListener('click', () => {
+  if (index < cards.length - visibleCards) {
+    index++;
+    updateCarousel();
+  }
+});
+
+prevBtn.addEventListener('click', () => {
+  if (index > 0) {
+    index--;
+    updateCarousel();
+  }
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+</html>

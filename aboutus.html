@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 37px;
+
+    color: transparent !important;
+    background: linear-gradient(90deg, #efefef, #ff11f7, #cd59a7, #c816f9, #d049ee);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    animation: colorWave 6s ease-in-out infinite, fadeSlideDown 1s ease forwards;
+    opacity: 0;
+    transform: translateY(-15px);
+}
+
+@keyframes fadeSlideDown {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.navbar-brand:hover {
+    transform: translateY(-2px);
+}
+
+.nav .nav-link {
+  color: #f9f7f7 !important;
+  transition: 0.3s ease;
+  border-radius: 6px;
+}
+
+.nav .nav-link:hover {
+  color: #f033f6 !important;
+  transform: translateY(-2px);
+}
+
+
+        /* About Hero Section */
+.hero-section {
+  position: relative;
+  height: 60vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bXVzaWN8ZW58MHx8MHx8fDA%3D') center/cover no-repeat;
+  filter: blur(6px);
+  z-index: 0;
+}
+
+.hero-section .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 0, 40, 0.5);
+  z-index: 1;
+}
+
+.hero-section .content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+}
+
+.hero-section h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.hero-section p {
+  font-size: 1.2rem;
+  color: white;
+}
+
+/* About Section */
+.about-container {
+  padding: 60px 15px;
+  text-align: center;
+}
+
+.about-container h2 {
+  margin-bottom: 20px;
+  font-size: 2.5rem;
+  color: #090909;
+  font-weight: bold;
+}
+
+.about-container p {
+  max-width: 700px;
+  margin: 0 auto 40px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #171717;
+}
+
+/* Solo Card Section */
+.solo-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  padding: 50px 15px;
+  background-color: #1b0b2e;
+  border-radius: 12px;
+  margin: 20px;
+}
+
+.solo-card img {
+  width: 400px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(200,150,255,0.4);
+}
+
+.solo-card-text {
+  max-width: 500px;
+}
+
+.solo-card-text h3 {
+  margin-bottom: 15px;
+  font-size: 2rem;
+  color: #f6f2f2;
+}
+
+.solo-card-text p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #e0d9ff;
+}
+
+/* Gallery */
+.gallery {
+  padding: 60px 15px;
+  text-align: center;
+}
+
+.gallery h2 {
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+  color: #191919;
+  font-weight: bold;
+}
+
+.gallery .gallery-images {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.gallery .gallery-images img {
+  width: 300px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(200,150,255,0.4);
+  transition: 0.3s;
+}
+
+.gallery .gallery-images img:hover {
+  transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 1rem;
+  color: #f0eeee;
+  background: linear-gradient(black);
+  margin-top: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .solo-card {
+    flex-direction: column;
+  }
+  .solo-card img {
+    width: 90%;
+  }
+  .solo-card-text {
+    text-align: center;
+  }
+  .gallery .gallery-images img {
+    width: 90%;
+  }
+}
+    </style>
+</head>
+<body>
+   <!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg" style="background-color: rgb(32, 32, 32);">
+    <div class="container">
+        <a class="navbar-brand" href="#">🎵 Rhythm House</a>
+        
+        <ul class="nav nav-pills">
+            <li class="nav-item"><a href="index.html" class="nav-link"><b>Home</b></a></li>
+            <li class="nav-item"><a href="aboutus.html" class="nav-link"><b>About Us</b></a></li>
+            <li class="nav-item"><a href="Albums.html" class="nav-link"><b>Albums</b></a></li>
+            <li class="nav-item"><a href="LiveShows.html" class="nav-link"><b>Live Shows</b></a></li>
+            <li class="nav-item"><a href="membership.html" class="nav-link"><b>Membership</b></a></li>
+            <li class="nav-item"><a href="contactus.html" class="nav-link"><b>Contact Us</b></a></li>
+        </ul>
+    </div>
+</nav>
+
+    <!-- About Section -->
+<header class="hero-section" id="aboutus">
+    <div class="overlay"></div>
+    <div class="content">
+      <h1><b>Rhythm House</b></h1>
+      <p>Your One-Stop Store for Music, Memories & Magic</p>
+    </div>
+  </header>
+  
+  <section class="about-container">
+    <h2>About Us</h2>
+    <p>
+      Rhythm House is the city’s most loved music store, offering everything from kids’ poems 
+      to the latest pop tracks, regional music, devotional songs, and classic rock albums. 
+      Rare albums? We get them delivered within a week!
+    </p>
+  </section>
+  
+  <!-- Card Section -->
+  <section class="solo-card">
+    <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d" alt="Solo Card Image">
+    <div class="solo-card-text">
+      <h3>Our Musical Journey</h3>
+      <p>
+        From a small corner store to the city’s largest music collection, Rhythm House 
+        offers movie albums, bands & solo collections, regional & devotional music, 
+        and classic rock from the 60s & 70s. We also feature premium international magazines.
+      </p>
+    </div>
+  </section>
+  
+  <!-- Gallery Section -->
+  <section class="gallery">
+    <h2>Moments at Rhythm House</h2>
+    <div class="gallery-images">
+      <img src="https://images.unsplash.com/photo-1487180144351-b8472da7d491" alt="">
+      <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4" alt="">
+      <img src="https://images.pexels.com/photos/164716/pexels-photo-164716.jpeg" alt="">
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Rhythm House | All Rights Reserved</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

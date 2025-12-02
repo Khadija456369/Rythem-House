@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhythm House</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 37px;
+
+    color: transparent !important;
+    background: linear-gradient(90deg, #efefef, #ff11f7, #cd59a7, #c816f9, #d049ee);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    animation: colorWave 6s ease-in-out infinite, fadeSlideDown 1s ease forwards;
+    opacity: 0;
+    transform: translateY(-15px);
+}
+
+@keyframes fadeSlideDown {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.nav .nav-link {
+  color: #f9f7f7 !important;
+  transition: 0.3s ease;
+  border-radius: 6px;
+}
+
+.nav .nav-link:hover {
+  color: #f033f6 !important;
+  transform: translateY(-2px);
+}
+
+/* Hero section */
+.hero {
+  position: relative;
+  height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(4px);
+  z-index: 1;
+}
+
+.hero-heading, .hero-subtext, .hero-button {
+  position: relative;
+  z-index: 5;
+}
+
+.hero-heading {
+  font-size: 45px;
+  font-weight: bold;
+  margin-bottom: 20px;
+
+  color: transparent;
+  background: linear-gradient(90deg, #151515, #c612c0, #cd59a7, #fb18cd, #1c1b1c);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  animation: colorWave 6s ease-in-out infinite, zoomFade 1.3s ease forwards;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+@keyframes colorWave {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes zoomFade {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-subtext {
+  color: #ffffff;
+  font-size: 18px;
+  margin-bottom: 25px;
+
+  animation: fadeIn 1.6s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* Hero button */
+.hero-button button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border-radius: 50px;
+  border: none;
+  background-color: #c307fc;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero-button button:hover {
+  background-color: #6c6f70;
+}
+
+/* DARK PURPLE CARDS */
+.music-categories-dark {
+  background: white;
+  text-align: center;
+  padding: 70px 0;
+}
+
+.section-title-dark {
+  font-size: 2.7rem;
+  font-weight: bold;
+  color: #d962ff;
+}
+
+.category-card-dark {
+  background: #150021;
+  border-radius: 14px;
+  padding: 20px;
+  transition: 0.3s;
+  border: 1px solid rgba(194, 0, 255, 0.2);
+}
+
+.category-card-dark img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.category-card-dark:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 25px magenta;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: black;
+  color: white;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg" style="background-color: rgb(32, 32, 32);">
+    <div class="container">
+        <a class="navbar-brand" href="#">🎵 Rhythm House</a>
+        
+        <ul class="nav nav-pills">
+            <li class="nav-item"><a href="index.html" class="nav-link"><b>Home</b></a></li>
+            <li class="nav-item"><a href="aboutus.html" class="nav-link"><b>About Us</b></a></li>
+            <li class="nav-item"><a href="Albums.html" class="nav-link"><b>Albums</b></a></li>
+            <li class="nav-item"><a href="LiveShows.html" class="nav-link"><b>Live Shows</b></a></li>
+            <li class="nav-item"><a href="membership.html" class="nav-link"><b>Membership</b></a></li>
+            <li class="nav-item"><a href="contactus.html" class="nav-link"><b>Contact Us</b></a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline>
+      <source src="https://cdn.pixabay.com/video/2017/12/03/13192-246454317_large.mp4" type="video/mp4">  
+  </video>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-heading"><b>Categories Of Music 🎵</b></div>
+  <div class="hero-subtext">Discover, stream and feel the rhythm of your favorite track</div>
+
+  <div class="hero-button">
+    <button class="btn" data-bs-toggle="offcanvas" data-bs-target="#joinUsCanvas">Join Us</button>
+  </div>
+</section>
+
+<!-- MUSIC CARDS (UPDATED WITH 6 CARDS) -->
+<section class="music-categories-dark">
+  <div class="container py-5">
+    <h2 class="section-title-dark">Rhythm House Music Vibes</h2>
+    <p class="section-subtext-dark">Experience music like never before ⚡</p>
+
+    <div class="row g-4 mt-4">
+
+      <!-- CARD 1 -->
+      <div class="col-md-4">
+        <div class="category-card-dark">
+          <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=600">
+          <h3 style="color:white">EDM</h3>
+          <p style="color:white">High-energy beats for true music lovers.</p>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="col-md-4">
+        <div class="category-card-dark">
+          <img src="https://www.edmsauce.com/wp-content/uploads/2022/09/EDM-Outfits-scaled.jpg">
+          <h3 style="color:white">Hip Hop</h3>
+          <p style="color:white">Rhymes, rhythm, culture & powerful flow.</p>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="col-md-4">
+        <div class="category-card-dark">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKcdrEBeSTSJVBACWdTYtn0vA8hH7B8c4TJw&s">
+          <h3 style="color:white">Rock</h3>
+          <p style="color:white">Guitar solos, heavy drums & pure energy.</p>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="col-md-4">
+        <div class="category-card-dark">
+          <img src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?w=600">
+          <h3 style="color:white">Classical</h3>
+          <p style="color:white">Timeless melodies & soothing orchestras.</p>
+        </div>
+      </div>
+
+      <!-- CARD 5 -->
+      <div class="col-md-4">
+        <div class="category-card-dark">
+          <img src="https://thumbs.dreamstime.com/b/acoustic-guitar-rests-wooden-table-music-store-bokeh-background-light-theme-352628699.jpg">
+          <h3 style="color:white">Acoustic</h3>
+          <p style="color:white">Soft tones, deep vibes & natural sound.</p>
+        </div>
+      </div>
+
+      <!-- CARD 6 -->
+      <div class="col-md-4">
+        <div class="category-card-dark">
+          <img src="https://i.ytimg.com/vi/X1coZlJRrx8/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCReqmNHrdF5zV86LoYHzx4UIoJVA">
+          <h3 style="color:white">Piano</h3>
+          <p style="color:white">Melodic chords & emotional harmonies.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- JOIN US OFFCANVAS -->
+<div class="offcanvas offcanvas-end" style="background: #d099f0;" id="joinUsCanvas">
+  <div class="offcanvas-header" style="background:#525152;">
+    <h5 class="offcanvas-title text-white"><b>Join Rhythm House:</b></h5>
+    <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+
+  <div class="offcanvas-body">
+
+    <p>Sign up to get the latest music, events, and exclusive offers directly to your inbox!</p>
+
+    <form>
+      <div class="mb-3">
+        <label class="form-label"><b>Name:</b></label>
+        <input type="text" class="form-control" id="nameInput" placeholder="Your Name">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><b>Email:</b></label>
+        <input type="email" class="form-control" id="emailInput" placeholder="Your Email">
+      </div>
+
+      <button type="submit" class="btn btn-dark w-100">Submit</button>
+    </form>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 Rhythm House — All Rights Reserved
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- VALIDATION SCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.querySelector("#joinUsCanvas form");
+    const nameInput = document.getElementById("nameInput");
+    const emailInput = document.getElementById("emailInput");
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        if (nameInput.value.trim() === "") {
+            alert("⚠️ Please enter your name");
+            return;
+        }
+
+        if (emailInput.value.trim() === "") {
+            alert("⚠️ Please enter your email");
+            return;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(emailInput.value)) {
+            alert("⚠️ Please enter a valid email");
+            return;
+        }
+
+        alert("🎉 Successfully Submitted!");
+        form.reset();
+    });
+
+});
+</script>
+
+</body>
+</html>

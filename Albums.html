@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Albums - Rhythm House</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+/* ------------ Navbar Fix ------------ */
+nav.navbar {
+    position: relative;
+    z-index: 9999 !important;
+}
+
+.musical-bg {
+    z-index: -1 !important;
+}
+/* ------------ End Fix ------------ */
+
+/* NAVBAR BRAND */
+.navbar-brand {
+    font-weight: bold;
+    font-size: 37px;
+    color: transparent !important;
+    background: linear-gradient(90deg, #dd8def, #f91af1, #cd59a7, #9b1377, #d049ee);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: colorWave 6s ease-in-out infinite, fadeSlideDown 1s ease forwards;
+    opacity: 0;
+    transform: translateY(-15px);
+}
+
+@keyframes fadeSlideDown {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.navbar-brand:hover {
+    transform: translateY(-2px);
+}
+
+.nav .nav-link {
+  color: #f9f7f7 !important;
+  transition: 0.3s ease;
+  border-radius: 6px;
+}
+.nav .nav-link:hover {
+  color: #f300f6 !important;
+  transform: translateY(-2px);
+}
+
+/* BODY */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #000;
+  color: #fff;
+  margin: 0;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ICON BG */
+.musical-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.musical-icon {
+  position: absolute;
+  font-size: 24px;
+  color: #a740fb;
+  opacity: 0.7;
+  animation: float linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* HEADER */
+header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem 1rem;
+  background: #9f33f8;
+  transform: translateY(-50px);
+  opacity: 0;
+  transition: 0.8s ease;
+}
+
+header.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* SEARCH */
+.search-container {
+  text-align: center;
+  padding: 1rem;
+  background: #000;
+}
+
+.search-container input {
+  width: 80%;
+  max-width: 500px;
+  padding: 10px 15px;
+  border-radius: 25px;
+  border: 1px solid #a740fb;
+  background: #111;
+  color: #fff;
+}
+
+/* CATEGORY BUTTONS */
+.category-buttons {
+  text-align: center;
+  margin: 1.5rem 0;
+}
+
+.category-buttons button {
+  background: transparent;
+  border: 2px solid #a740fb;
+  color: #a740fb;
+  padding: 8px 16px;
+  margin: 5px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.category-buttons button.active,
+.category-buttons button:hover {
+  background: #a740fb;
+  color: #000;
+}
+
+/* GRID */
+.album-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+}
+
+@media (max-width: 1000px) {
+  .album-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .album-grid { grid-template-columns: 1fr; }
+}
+
+/* CARDS */
+.card {
+  background: #111;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(255,255,255,0.05);
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(167,64,251,0.5);
+}
+
+.card.hide {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 1rem;
+  text-align: center;
+}
+
+.card-content h3 {
+  color: #a740fb;
+}
+
+.card-content p {
+  color: #ccc;
+}
+
+footer {
+  position: relative;
+  text-align: center;
+  padding: 1rem;
+  background:#1f1f1f;
+  margin-top: 2rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg" style="background-color: rgb(29, 29, 29);">
+    <div class="container">
+        <a class="navbar-brand" href="#">🎵 Rhythm House</a>
+        
+        <ul class="nav nav-pills">
+            <li class="nav-item"><a href="index.html" class="nav-link"><b>Home</b></a></li>
+            <li class="nav-item"><a href="aboutus.html" class="nav-link"><b>About Us</b></a></li>
+            <li class="nav-item"><a href="Albums.html" class="nav-link"><b>Albums</b></a></li>
+            <li class="nav-item"><a href="LiveShows.html" class="nav-link"><b>Live Shows</b></a></li>
+            <li class="nav-item"><a href="membership.html" class="nav-link"><b>Membership</b></a></li>
+            <li class="nav-item"><a href="contactus.html" class="nav-link"><b>Contact Us</b></a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Animated background -->
+<div class="musical-bg" id="musicalBg"></div>
+
+<header><h1>🎶 Rhythm House Albums</h1></header>
+
+<div class="search-container">
+  <input type="text" id="searchInput" placeholder="Search albums or artists...">
+</div>
+
+<div class="category-buttons">
+  <button class="active" onclick="filterCategory('all', event)">All</button>
+  <button onclick="filterCategory('pop', event)">Pop</button>
+  <button onclick="filterCategory('rock', event)">Rock</button>
+  <button onclick="filterCategory('jazz', event)">Jazz</button>
+  <button onclick="filterCategory('classical', event)">Classical</button>
+</div>
+
+<!-- GRID START -->
+<div class="album-grid" id="albumGrid">
+
+  <!-- POP -->
+  <div class="card" data-category="pop">
+    <img src="https://media.istockphoto.com/id/2185398539/photo/talented-rock-band-performing-a-live-set-on-an-indoors-stage-with-visual-art-display-young.webp?a=1&b=1&s=612x612&w=0&k=20&c=9FXOPfNjOGCD1bM5XJfbGfJSKRcslFbhfTULbUaV89E=">
+    <div class="card-content"><h3>Midnight Groove</h3><p>Luna Vibes</p></div>
+  </div>
+
+  <div class="card" data-category="pop">
+    <img src="https://images.unsplash.com/photo-1602821485213-9275acca9ed4?w=500&auto=format&fit=crop&q=60">
+    <div class="card-content"><h3>Night Sparks</h3><p>Nova Beat</p></div>
+  </div>
+
+  <div class="card" data-category="pop">
+    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500&auto=format&fit=crop&q=60">
+    <div class="card-content"><h3>Electric Hearts</h3><p>Star Echo</p></div>
+  </div>
+
+  <!-- ROCK -->
+  <div class="card" data-category="rock">
+    <img src="https://media.istockphoto.com/id/1806011591/photo/happy-overjoyed-people-students-dancing-raising-hand-and-singing-in-neon-light-spotlights.webp?a=1&b=1&s=612x612&w=0&k=20&c=n6WTU9o9yAt0P7Z_SbXiRUDjIOkBhAjOwdaLDyKnLXM=">
+    <div class="card-content"><h3>Thunder Roads</h3><p>The Breakers</p></div>
+  </div>
+
+  <div class="card" data-category="rock">
+    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&auto=format&fit=crop&q=60">
+    <div class="card-content"><h3>Crimson Skies</h3><p>Iron Pulse</p></div>
+  </div>
+
+  <div class="card" data-category="rock">
+    <img src="https://cdn.pixabay.com/photo/2023/03/31/18/44/piano-7890735_1280.jpg">
+    <div class="card-content"><h3>Shadow Rage</h3><p>Black Volt</p></div>
+  </div>
+
+  <!-- JAZZ  -->
+  <div class="card" data-category="jazz">
+    <img src="https://media.istockphoto.com/id/1166439036/photo/nightlife-in-chicago-with-jazz-and-blues-music-retro-bar-with-blue-and-red-neon-sign.jpg?s=612x612&w=0&k=20&c=CK1OIeBxhjPrc-cOdGDdbgHGcEFoWvBbLM37NKH_h0g=">
+    <div class="card-content"><h3>Blue Night</h3><p>Miles Harmony</p></div>
+  </div>
+
+  <div class="card" data-category="jazz">
+    <img src="https://images.unsplash.com/photo-1675762915150-da80b75a079c?w=500&auto=format&fit=crop&q=60">
+    <div class="card-content"><h3>Velvet Moods</h3><p>Ella Ray</p></div>
+  </div>
+
+  <div class="card" data-category="jazz">
+    <img src="https://cdn.pixabay.com/photo/2014/11/26/15/20/saxophone-546303_1280.jpg">
+    <div class="card-content"><h3>Golden Breeze</h3><p>Sax Nova</p></div>
+  </div>
+
+  <!-- CLASSICAL -->
+  <div class="card" data-category="classical">
+    <img src="https://images.unsplash.com/photo-1624367191723-211ad77e50c1?w=500&auto=format&fit=crop&q=60">
+    <div class="card-content"><h3>Symphony of Dreams</h3><p>The Vienna Ensemble</p></div>
+  </div>
+
+  <div class="card" data-category="classical">
+    <img src="https://images.unsplash.com/photo-1672202119135-96a8ff5d2da0?w=500&auto=format&fit=crop&q=60">
+    <div class="card-content"><h3>Golden Sonata</h3><p>Clara Keys</p></div>
+  </div>
+
+  <div class="card" data-category="classical">
+    <img src="https://cdn.pixabay.com/photo/2020/01/27/19/22/piano-4798138_640.jpg">
+    <div class="card-content"><h3>Eternal Harmony</h3><p>The Royal Orchestra</p></div>
+  </div>
+
+</div>
+<!-- GRID END -->
+
+<footer>© 2025 Rhythm House — All Rights Reserved</footer>
+
+<script>
+const searchInput = document.getElementById('searchInput');
+const cards = document.querySelectorAll('.card');
+const buttons = document.querySelectorAll('.category-buttons button');
+const header = document.querySelector('header');
+
+window.addEventListener('DOMContentLoaded', () => {
+  header.classList.add('show');
+});
+
+function filterCategory(category, event) {
+  buttons.forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+
+  cards.forEach(card => {
+    if (category === 'all' || card.dataset.category === category) {
+      card.classList.remove('hide');
+      setTimeout(() => card.style.display = '', 300);
+    } else {
+      card.classList.add('hide');
+      setTimeout(() => card.style.display = 'none', 300);
+    }
+  });
+}
+
+searchInput.addEventListener('keyup', () => {
+  const query = searchInput.value.toLowerCase();
+  cards.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    if (text.includes(query)) {
+      card.classList.remove('hide');
+      setTimeout(() => card.style.display = '', 300);
+    } else {
+      card.classList.add('hide');
+      setTimeout(() => card.style.display = 'none', 300);
+    }
+  });
+});
+</script>
+
+</body>
+</html>
